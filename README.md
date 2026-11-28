@@ -1,32 +1,35 @@
 ![An abstract swarm of connected cyan, lavender, and coral nodes.](assets/readme/swarm.svg)
 
-# Mikoshi
+# Mikoshi: LLM agent swarm research
 
-**Open infrastructure for agent swarm research**
-
-Mikoshi lets you study how language-model agents pursue a shared objective. Vary the population, instructions, and resource limits, then inspect how their interactions shape collective behavior. Conversations, actions, changes, and costs are retained for evaluation.
+Mikoshi is an open-source Python runtime for multi-agent AI research. Study how
+large language model (LLM) agents coordinate in a shared repository to pursue a
+common objective. Vary team size, models, instructions,
+and resource limits; inspect recorded conversations, actions, file changes, and costs.
 
 [Start an experiment](EXPERIMENTS.md#getting-started) ·
 [Explore the architecture](ARCHITECTURE.md) ·
-[Read the evidence format](SCHEMA.md)
+[Read the output schema](SCHEMA.md)
 
-## Pipeline
+## How it works
 
-| 🟢 Configure | 🟣 Coordinate | 🟠 Inspect |
-| --- | --- | --- |
-| Population, model, per-agent instructions, and resource limits. | Shared Markdown pages, addressed comments, repository edits, and Docker commands. | Conversations, actions, candidate files, token usage, and accounted cost. |
+- **Configure:** Choose the objective, agents, models, per-agent instructions,
+  and token, time, and spending limits.
+- **Coordinate:** Agents organize their work through shared Markdown pages and
+  addressed comments, edit repository files, and run commands in Docker.
+- **Evaluate:** Compare repeated trials from equivalent starting files using your
+  own criteria or scorer. Keep graders and private evaluation data outside the
+  target. See [experiment design](EXPERIMENTS.md#design-an-experiment).
 
-Peers work in a shared repository and organize their own coordination through
-pages and comments. For comparisons, run repeated trials from copies of the same
-starting files, with your graders and private evaluation data kept outside the
-target. See [experiment design](EXPERIMENTS.md#design-an-experiment).
-
-Built-in providers: **OpenAI · Anthropic · Google Gemini**. The host runs natively
-on **Windows · macOS · Linux**, with extensions for providers and peer protocols.
+Built-in providers: **OpenAI, Anthropic, and Google Gemini**. The host runs on
+**Windows, macOS, and Linux**; agent commands run in Linux containers.
+Add providers and peer protocols through [extensions](ARCHITECTURE.md).
 
 ## Quick start
 
-After [installation](EXPERIMENTS.md#getting-started), create and review your settings:
+Requires **Python 3.12+, Git, Docker, and a provider API key**.
+Follow the [installation guide](EXPERIMENTS.md#getting-started) to install Mikoshi,
+build the command image, and set credentials. Then:
 
 ```sh
 mikoshi init experiment.json
@@ -36,23 +39,22 @@ mikoshi run --config experiment.json
 ```
 
 > [!IMPORTANT]
-> Only `run` starts paid work. A single trial edits its target **in place,
-> including uncommitted files**. In-flight requests can take spending past the
-> limit. Review the resulting changes yourself.
+> Only `run` above starts paid work. A single trial edits its target **in place,
+> including uncommitted files**. Spending uses the token prices you supply;
+> in-flight requests can exceed the limit. Review changes before using them.
 
 ## Inspect a run
 
-Start with `run.json` for settings, stop reason, spending, and evaluation. Follow
-`records.jsonl` for the interaction timeline, and inspect `candidate/` from safely
-finished trials. A completed run still needs evaluation against your criteria.
-See [monitoring and evaluation](EXPERIMENTS.md#inspect-a-run) and the
-[output schema](SCHEMA.md) for details.
+Start with `run.json` for settings, stop reason, token usage, accounted cost, and
+evaluation status. Follow `records.jsonl` for the interaction timeline; inspect
+`candidate/` for files from safely finished trials. Run completion does not establish
+task success. See [monitoring and evaluation](EXPERIMENTS.md#inspect-a-run).
 
 ---
 
 ## Contributing
 
-With Python 3.12+ and an activated virtual environment:
+In an activated virtual environment:
 
 ```sh
 python -m pip install -e ".[dev]"
