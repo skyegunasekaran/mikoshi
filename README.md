@@ -1,6 +1,6 @@
 ![An abstract swarm of connected cyan, lavender, and coral nodes.](assets/readme/swarm.svg)
 
-# Mikoshi: LLM agent swarm research
+# Mikoshi: Open infrastructure for agent swarm research
 
 Mikoshi is an open-source Python runtime for multi-agent AI research. Study how
 large language model (LLM) agents coordinate in a shared repository to pursue a
